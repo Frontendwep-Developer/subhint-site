@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SubHint</title>
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Back to SubHint</a>
+<h1>Privacy Policy for SubHint</h1>
+<p class="date">Last updated: December 11, 2026</p>
+
+<p>This Privacy Policy explains what information the SubHint Chrome extension (“SubHint,” “the Extension,” “we,” “us”) handles, why, and what choices you have. SubHint was published earlier as “QuickLingo: Translator &amp; Explainer”; it is the same extension with a new name and new features. There are no user accounts, and we keep the text you translate or ask about off our servers.</p>
+
+<h2>1. What SubHint does</h2>
+<ul>
+<li><b>Translator.</b> Select text on any web page (or type it) and translate it, in a small floating window.</li>
+<li><b>YouTube subtitles.</b> On a YouTube video that has subtitles (hand-made or automatic), SubHint shows the subtitles in a panel and over the video, lets you click a word to see meanings and examples, and can translate and explain the lines. It works only on YouTube videos that have subtitles. It does not record or listen to audio or video, and it does not download the video.</li>
+<li><b>AI (optional).</b> “SubHint AI” explains a sentence or word and translates subtitle lines with AI. You can instead use your own API key from a provider you choose.</li>
+</ul>
+
+<h2>2. Information we handle</h2>
+
+<h3>a) Text you translate</h3>
+<p>The text you select or type in the translator is sent directly from your browser to Google’s public translation service (translate.googleapis.com). If that service is unavailable, the same text is sent to MyMemory (translated.net) instead. We do not receive or store this text.</p>
+
+<h3>b) YouTube subtitles and word look-ups</h3>
+<p>The extension reads the subtitles that the YouTube page itself provides for the video you are watching, in your browser. Then:</p>
+<ul>
+<li>When you click a word, the word and its sentence are sent to Google Translate. The word alone is sent to Google (dictionary data), the Free Dictionary API (dictionaryapi.dev), Datamuse and Tatoeba, to show meanings, synonyms and example sentences. Playing a pronunciation loads an audio file from dictionaryapi.dev.</li>
+<li>If you turn on line translation with Google, the subtitle lines are sent to Google Translate.</li>
+</ul>
+<p>None of this goes through our server.</p>
+
+<h3>c) SubHint AI (our server)</h3>
+<p>When you use “SubHint AI” (Explain, or AI translation of subtitle lines) without your own key, the extension sends a request to our server, hosted on Cloudflare Workers. The request contains: the text to explain or translate (a sentence or word, subtitle lines, a few lines before it for context, and the video title), the language you read, and an anonymous installation ID (see d). Our server forwards the text to our AI provider, <b>Fireworks AI</b>, which generates the answer, and returns the answer to you.</p>
+<p>We do not store the text or the answers, and we do not write them to logs. According to <a href="https://docs.fireworks.ai/guides/security_compliance/data_handling">Fireworks’ documentation</a>, Fireworks does not log or store prompts or outputs of the open models we use by default, and does not use them to train its models; it may keep technical metadata such as token counts. Fireworks’ own privacy policy applies to its processing. Where we ever add another AI provider to this list, we will update this page.</p>
+
+<h3>d) What our server keeps</h3>
+<ul>
+<li><b>Anonymous installation ID.</b> A random identifier the extension creates on your device, not linked to your name, e-mail or any account. The server keeps, per ID and per month, counters only: how many Explains you used, how many seconds of AI translation, and what those answers cost.</li>
+<li><b>Network address, hashed.</b> To stop abuse of the free plan, the server counts requests per day per network address. It does this with a salted hash of the address, never the address itself, and deletes these daily counters after about three days.</li>
+<li><b>Country.</b> The country that Cloudflare reports for your request is used while handling that request, to pick a permitted AI provider. It is not stored.</li>
+<li><b>Pro licence.</b> If you buy Pro, your licence key is checked with Polar through our server. We store a SHA-256 hash of the key (not the key) with your usage counters, and the time of your last successful check.</li>
+</ul>
+
+<h3>e) Your own API key (optional)</h3>
+<p>If you add your own API key in the options (Google Gemini, OpenAI, Groq, OpenRouter, DeepSeek, Qwen, GLM/Z.ai, or another OpenAI-compatible service), it is stored only on your device, and the text for explanations or AI translation is sent <b>directly from your browser to that provider</b> under your key. It does not pass through our server, and we never receive your key or the text. The provider’s terms, privacy policy and quota apply.</p>
+
+<h3>f) Payments</h3>
+<p>Pro is sold by Polar (polar.sh), which acts as our payment processor and Merchant of Record. SubHint never receives or stores your card details. See Polar’s privacy policy for how it handles them.</p>
+
+<h3>g) Stored on your device</h3>
+<p>The extension keeps the following in your browser’s extension storage (chrome.storage.local and IndexedDB). It is not sent to us:</p>
+<ul>
+<li>your settings and language choices;</li>
+<li>your history of translations and your saved words, with the sentences they came from;</li>
+<li>saved AI explanations and AI translations (to avoid asking twice);</li>
+<li>your API keys and Pro licence key, if you added them, and your anonymous installation ID;</li>
+<li>local usage counters (to show what is left of your plan).</li>
+</ul>
+<p>You can clear this by clearing the extension’s data or uninstalling it.</p>
+
+<h2>3. What we do not do</h2>
+<ul>
+<li>We do not create accounts or ask for your name or e-mail address.</li>
+<li>We do not collect your browsing history. The extension reads page text only when you select or type it, and the subtitles of a YouTube video you are watching with the extension turned on.</li>
+<li>We do not use advertising or analytics trackers, and we do not sell your data.</li>
+</ul>
+
+<h2>4. Third-party services</h2>
+<table>
+<tr><th>Service</th><th>Used for</th><th>What is sent</th></tr>
+<tr><td>Google Translate</td><td>Translation, word meanings</td><td>Selected or typed text, subtitle lines you translate, words and their sentences, languages</td></tr>
+<tr><td>MyMemory (translated.net)</td><td>Translation fallback</td><td>Selected or typed text, languages</td></tr>
+<tr><td>Free Dictionary API, Datamuse, Tatoeba</td><td>Definitions, pronunciation, synonyms, examples</td><td>The word you clicked</td></tr>
+<tr><td>Fireworks AI (through our server)</td><td>SubHint AI</td><td>The text to explain or translate, context lines, video title, language</td></tr>
+<tr><td>Cloudflare</td><td>Hosting of our server and its database</td><td>Anonymous installation ID, usage counters, hashed network address</td></tr>
+<tr><td>Polar</td><td>Pro payment and licence check</td><td>Billing details (to Polar only), licence key</td></tr>
+<tr><td>Your own AI provider (optional)</td><td>Explain, AI translation</td><td>The text, under your key, directly from your browser</td></tr>
+</table>
+
+<h2>5. Permissions and why</h2>
+<ul>
+<li><b>Storage</b> — to keep your settings, history and saved words on your device.</li>
+<li><b>Scripting</b> — to show the translator on pages that were open before installation, and the subtitle reader on YouTube.</li>
+<li><b>Context menus</b> — for the right-click “Translate with SubHint” and “Video subtitles” items.</li>
+<li><b>Access to all websites</b> — the translator works on whatever page you read, so it must run on any site. It does not read or transmit page content other than the text you select or type, and, on YouTube, the subtitles of the video you are watching.</li>
+</ul>
+
+<h2>6. Children</h2>
+<p>SubHint is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+
+<h2>7. Retention</h2>
+<ul>
+<li>Text sent for explanation or translation is not retained by us.</li>
+<li>Monthly usage counters are kept while the installation or licence is in use; daily abuse counters are deleted after about three days.</li>
+<li>Data on your device stays until you clear it or uninstall the extension.</li>
+</ul>
+
+<h2>8. Your choices</h2>
+<p>You can use the extension without SubHint AI (translation by Google is free and does not use our server), use your own key, clear your local data at any time, or uninstall it. Because we have no accounts, most requests are met by clearing local storage: the server’s usage record is tied only to a random ID that stays on your device, so once you remove the extension no one can connect that record to you, and it contains counters only. If you have a question about data sent to our server, write to us below.</p>
+
+<h2>9. Changes</h2>
+<p>We may update this policy, for example when we add an AI provider. Changes will be posted here with a new “Last updated” date.</p>
+
+<h2>10. Contact</h2>
+<p>Questions about this policy: <a href="mailto:webdeveloper.extensions@gmail.com">webdeveloper.extensions@gmail.com</a></p>
+
+<p class="note">SubHint is an independent product. It is not affiliated with or endorsed by YouTube or Google. This is a general privacy policy for a small Chrome extension and is not legal advice.</p>
+</main>
+</body>
+</html>

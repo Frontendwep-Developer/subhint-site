@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubHint: understand YouTube videos in another language</title>
+<meta name="description" content="SubHint is a Chrome extension for YouTube videos with subtitles: read the subtitles in a panel, click any word for its meaning, and ask AI to explain a word or a whole sentence.">
+<link rel="icon" href="subhint.svg" type="image/svg+xml">
+<link rel="stylesheet" href="legal.css">
+<style>
+  header { text-align: center; padding: 56px 20px 40px; border-bottom: 1px solid var(--line); }
+  header img { width: 72px; height: 72px; }
+  header h1 { font-size: 2.3rem; margin: 14px 0 6px; }
+  .tag { color: var(--muted); font-size: 1.1rem; max-width: 520px; margin: 0 auto 24px; }
+  .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 10px; }
+  .only { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 1rem 0; }
+  .box { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+  .box h3 { margin: 0 0 4px; }
+  .box p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .price { font-size: 1.4rem; font-weight: 700; margin: 2px 0 6px; }
+  .box ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 20px 48px; border-top: 1px solid var(--line); }
+  footer a { margin: 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="subhint.svg" alt="SubHint logo">
+  <h1>SubHint</h1>
+  <p class="tag">Understand YouTube videos in another language: the subtitles in a panel, any word explained with a click.</p>
+  <a class="cta" href="https://chromewebstore.google.com/detail/dllhbdonmiokinjhpcgknbekjpanijbc">Add to Chrome, free</a>
+  <p class="only">Works on YouTube videos that have subtitles (hand-made or automatic).</p>
+</header>
+<main>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="box"><h3>Subtitles in a panel</h3><p>The video's subtitles, line by line, with a translation under each line. The line being spoken stays in view.</p></div>
+    <div class="box"><h3>Click any word</h3><p>Its meaning in your language, its meaning in this sentence, pronunciation and examples. Save it to review later.</p></div>
+    <div class="box"><h3>Explain with AI</h3><p>Ask AI to explain a word or a whole sentence: what it means here, why these words, part by part.</p></div>
+    <div class="box"><h3>Translate on any page</h3><p>Select text on any website and translate it in a small window.</p></div>
+  </div>
+
+  <h2>Free and Pro</h2>
+  <div class="grid">
+    <div class="box"><h3>Free</h3><div class="price">$0</div><ul><li>Google translation, word cards, saved words</li><li>15 AI explanations a month</li><li>30 minutes of AI translation a month</li></ul></div>
+    <div class="box"><h3>Pro</h3><div class="price">$3.99 / month</div><ul><li>1,000 AI explanations a month</li><li>15 hours of AI translation a month</li><li>Cancel any time</li></ul></div>
+    <div class="box"><h3>Your own key</h3><div class="price">Your provider's price</div><ul><li>Add an API key from Gemini, OpenAI, Groq, OpenRouter and others</li><li>No limit from SubHint</li></ul></div>
+  </div>
+  <p class="note">AI explanations and translations are made automatically and can be wrong. SubHint was published earlier as “QuickLingo: Translator &amp; Explainer”. It is not affiliated with or endorsed by YouTube or Google.</p>
+</main>
+<footer>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+  <a href="mailto:webdeveloper.extensions@gmail.com">Support</a>
+</footer>
+</body>
+</html>
